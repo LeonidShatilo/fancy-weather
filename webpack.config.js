@@ -5,6 +5,7 @@ const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const CssMinimizerPlugin = require('css-minimizer-webpack-plugin');
 const Dotenv = require('dotenv-webpack');
 const ESLintPlugin = require('eslint-webpack-plugin');
+const { version: coreJsVersion } = require('core-js/package.json');
 
 const isDev = process.env.NODE_ENV === 'development';
 const isProd = !isDev;
@@ -44,7 +45,7 @@ const plugins = () => [
 module.exports = {
   context: path.resolve(__dirname, 'src'),
   mode: isDev ? 'development' : 'production',
-  entry: ['@babel/polyfill', './app.js'],
+  entry: './app.js',
   output: {
     filename: `scripts/${filename('js')}`,
     path: path.resolve(__dirname, 'dist'),
@@ -104,8 +105,14 @@ module.exports = {
         use: {
           loader: 'babel-loader',
           options: {
+            targets: '>= 0%',
             presets: ['@babel/preset-env'],
-            plugins: ['@babel/plugin-proposal-class-properties'],
+            plugins: [
+              [
+                'babel-plugin-polyfill-corejs3',
+                { method: 'usage-global', version: coreJsVersion },
+              ],
+            ],
           },
         },
       },

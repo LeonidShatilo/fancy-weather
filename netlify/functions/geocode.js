@@ -22,11 +22,12 @@ export const handler = async (event) => {
       statusCode: 200,
     };
   } catch (error) {
-    console.error('Geocode function error:', error);
+    const statusCode = error.response?.status || 500;
+    console.error(`Geocode function failed with status ${statusCode}`);
 
     return {
       body: JSON.stringify({ message: error.message }),
-      statusCode: error.response?.status || 500,
+      statusCode,
     };
   }
 };

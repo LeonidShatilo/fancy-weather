@@ -18,11 +18,12 @@ export const handler = async () => {
       statusCode: 200,
     };
   } catch (error) {
-    console.error('IP info function error:', error);
+    const statusCode = error.response?.status || 500;
+    console.error(`IP info function failed with status ${statusCode}`);
 
     return {
       body: JSON.stringify({ message: error.message }),
-      statusCode: error.response?.status || 500,
+      statusCode,
     };
   }
 };

@@ -4,7 +4,6 @@
 [![Netlify Status](https://api.netlify.com/api/v1/badges/4c519c57-9b27-4a7a-904e-e89b25167958/deploy-status)](https://app.netlify.com/projects/leonidshatilo-fancy-weather/deploys)
 [![View App](https://img.shields.io/badge/View%20App-3498DB?style=flat&logo=netlify)](https://leonidshatilo-fancy-weather.netlify.app)
 
-
 ## 📋 Description
 
 A weather forecast app. When the application is opened, all data on the page corresponds to the user's current city. The search is performed by city or ZIP code. The background image changes when the content is updated or when the background refresh button is clicked.
@@ -12,6 +11,8 @@ A weather forecast app. When the application is opened, all data on the page cor
 Additional features have been implemented: map language translation, detection of the user's precise location, and voice search.
 
 ## 🚀 Running Locally
+
+Use Node.js 22.18 or a newer 22.x release, or Node.js 24.11 or later. Corepack selects the Yarn version pinned in `package.json`.
 
 To run the project locally with Netlify Functions, follow these steps:
 
