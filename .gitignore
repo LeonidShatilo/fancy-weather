@@ -1,23 +1,36 @@
-/node_modules
-/dist
-*.log
+# Local environment files
 .env
-.vscode
-.cache
-.eslintcache
+.env.*
+!.env.example
+
+# Dependencies and Yarn
+node_modules/
 package-lock.json
-*.sh
-*.txt
-*.diff
-*.patch
-
-# Local Netlify folder
-.netlify
-
-# Yarn
 /.yarn/*
 !/.yarn/patches
 !/.yarn/plugins
 !/.yarn/releases
 !/.yarn/sdks
 !/.yarn/versions
+
+# Build outputs and local caches
+/dist/
+.netlify/
+.cache/
+.eslintcache
+
+# Local tooling and test artifacts
+.ai/
+.playwright-cli/
+/coverage/
+/playwright-report/
+/test-results/
+
+# Logs
+*.log
+
+# Editor and OS files
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini

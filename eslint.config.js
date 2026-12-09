@@ -16,7 +16,7 @@ module.exports = [
     },
   },
   {
-    files: ['netlify/functions/**/*.js'],
+    files: ['netlify/**/*.js', 'netlify/**/*.mjs'],
     languageOptions: {
       ecmaVersion: 'latest',
       globals: {
@@ -35,10 +35,6 @@ module.exports = [
       },
       parser: babelParser,
       parserOptions: {
-        babelOptions: {
-          plugins: ['@babel/plugin-proposal-class-properties'],
-          presets: ['@babel/preset-env'],
-        },
         requireConfigFile: false,
         sourceType: 'module',
       },

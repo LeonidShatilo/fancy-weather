@@ -16,6 +16,10 @@ export function runSearch() {
   } else {
     findCity(SEARCH_INPUT.value)
       .then((result) => {
+        if (!result) {
+          return;
+        }
+
         const LAT = allData.coordinates.lat;
         const LNG = allData.coordinates.lng;
 
@@ -25,9 +29,7 @@ export function runSearch() {
         updateTime(allData.offset);
 
         try {
-          if (result > 0) {
-            updateBackground();
-          }
+          updateBackground();
         } catch (error) {
           showError(LANGUAGE.error.background[allData.currentLanguage]);
           console.error('runSearch – updateBackground:', error);

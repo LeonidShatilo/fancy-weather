@@ -1,16 +1,15 @@
-import axios from 'axios';
-
 import { allData } from './data.js';
 import { getWeather } from './weather.js';
 import { LANGUAGE } from './language.js';
-import { setTime } from '../app.js';
 import { showError } from './error.js';
 import { updateBackground } from './header.js';
 import { updateMap } from './map.js';
+import { updateTime } from './utils.js';
 import {
-  OPENCAGEDATA_API_ROUTE,
-  IPINFO_API_ROUTE,
-} from '../constants/index.js';
+  getApproximateCoordinates,
+  getCurrentCoordinates,
+  requestGeocode,
+} from './location-source.js';
 
 const TITLE_LOCATION = document.querySelector('.title__location');
 export const LATITUDE = document.querySelector('.latitude');
@@ -18,97 +17,56 @@ export const LONGITUDE = document.querySelector('.longitude');
 export const TITLE_LATITUDE = document.querySelector('.title-latitude');
 export const TITLE_LONGITUDE = document.querySelector('.title-longitude');
 
-let options = {
-  enableHighAccuracy: true,
-  timeout: 5000,
-  maximumAge: 0,
-};
-
 export function insertTextLocation(lat, lng) {
   LATITUDE.textContent = convertCoordinates(lat, 'latitude');
   LONGITUDE.textContent = convertCoordinates(lng, 'longitude');
 }
 
-export const getUserCity = async () => {
+export async function loadInitialCoordinates() {
   try {
-    const { data } = await axios.get(IPINFO_API_ROUTE);
-
-    const { city } = data;
-
-    allData.city = city;
-    await findCity(city);
+    allData.coordinates = await getApproximateCoordinates(
+      allData.currentLanguage
+    );
   } catch (error) {
-    console.error('getUserCity:', error);
+    showError(LANGUAGE.error.currentCoordinates[allData.currentLanguage]);
+    console.error('Initial location lookup failed:', error);
   }
-};
+}
 
-function success(position) {
-  let coordinates = position.coords;
-
-  allData.coordinates.lat = coordinates.latitude;
-  allData.coordinates.lng = coordinates.longitude;
-
-  updateMap(allData.coordinates.lat, allData.coordinates.lng);
-  getWeather(allData.coordinates.lat, allData.coordinates.lng);
-  getPlace(allData.coordinates.lat, allData.coordinates.lng);
-  setTime();
-  insertTextLocation(allData.coordinates.lat, allData.coordinates.lng);
-
+export async function getUserLocation() {
   try {
-    updateBackground();
+    allData.coordinates = await getCurrentCoordinates(allData.currentLanguage);
   } catch (error) {
-    showError(LANGUAGE.error.background[allData.currentLanguage]);
-    console.error('getUserLocation – updateBackground:', error);
-
+    showError(LANGUAGE.error.currentCoordinates[allData.currentLanguage]);
+    console.error('IP location fallback failed:', error);
     return;
   }
 
-  return 'ok';
+  const { lat, lng } = allData.coordinates;
+  await updateMap(lat, lng);
+  insertTextLocation(lat, lng);
+  await getPlace(lat, lng);
+  updateTime(allData.offset);
+  await getWeather(lat, lng);
+  updateBackground();
 }
 
-function error() {
-  showError(LANGUAGE.error.currentCoordinates[allData.currentLanguage]);
-  console.error('getUserLocation:', error);
-}
+export function convertCoordinates(value, axis) {
+  const tenths = Math.round(Math.abs(value) * 36000);
+  const degrees = Math.floor(tenths / 36000);
+  const minutes = String(Math.floor(tenths / 600) % 60).padStart(2, '0');
+  const seconds = ((tenths % 600) / 10).toFixed(1).padStart(4, '0');
+  const [positive, negative] = axis === 'latitude' ? ['N', 'S'] : ['E', 'W'];
 
-export function getUserLocation() {
-  navigator.geolocation.getCurrentPosition(success, error, options);
-}
-
-export function convertCoordinates(loc, coord) {
-  const LAT = 'latitude';
-  const LNG = 'longitude';
-
-  let x = String(loc).split('.');
-  let ddd = Number(loc);
-  let dd = `${x[0]}`;
-  let mm = (ddd - dd) * 60;
-  let y = String(mm).split('.');
-  mm = Number(y[0]);
-  let ss = Number((((ddd - dd) * 60 - mm) * 60).toFixed(1));
-
-  dd = Math.abs(dd);
-  mm = Math.abs(mm);
-  ss = Math.abs(ss);
-
-  if (mm < 10) mm = `0${mm}`;
-  if (ss < 10) ss = `0${ss}`;
-  if (Number.isInteger(ss)) ss = `${ss}.0`;
-
-  if (loc > 0 && coord === LAT) return `${dd}°${mm}'${ss}"N`;
-  if (loc < 0 && coord === LAT) return `${dd}°${mm}'${ss}"S`;
-  if (loc > 0 && coord === LNG) return `${dd}°${mm}'${ss}"E`;
-  if (loc < 0 && coord === LNG) return `${dd}°${mm}'${ss}"W`;
+  return `${degrees}°${minutes}'${seconds}"${value < 0 ? negative : positive}`;
 }
 
 export const getPlace = async (lat, lng) => {
   try {
-    const { data } = await axios.get(OPENCAGEDATA_API_ROUTE, {
-      params: {
-        q: `${lat}, ${lng}`,
-        language: allData.currentLanguage,
-      },
-    });
+    const data = await requestGeocode(
+      `${lat}, ${lng}`,
+      allData.currentLanguage
+    );
 
     const { city, county, country, state } = data.results[0].components;
     const OFFSET = data.results[0].annotations.timezone.offset_sec;
@@ -134,12 +92,7 @@ export const getPlace = async (lat, lng) => {
 
 export const findCity = async (query) => {
   try {
-    const { data } = await axios.get(OPENCAGEDATA_API_ROUTE, {
-      params: {
-        q: query,
-        language: allData.currentLanguage,
-      },
-    });
+    const data = await requestGeocode(query, allData.currentLanguage);
 
     const CITY = data.results[0].components.city;
     const COUNTY = data.results[0].components.county;
@@ -156,8 +109,7 @@ export const findCity = async (query) => {
     }
     allData.country = COUNTRY;
     allData.state = STATE;
-    allData.coordinates.lat = LAT;
-    allData.coordinates.lng = LNG;
+    allData.coordinates = { lat: LAT, lng: LNG };
     allData.offset = OFFSET;
 
     if (CITY || COUNTY) {

@@ -5,12 +5,18 @@ export let map;
 export let marker;
 
 export function changeLanguageOfMap() {
+  const layers = map?.getStyle()?.layers;
+
+  if (!layers) {
+    return;
+  }
+
   const BE = 'be';
   const RU = 'ru';
   const LANG = allData.currentLanguage === BE ? RU : allData.currentLanguage;
 
   return new Promise((resolve) => {
-    map.getStyle().layers.map((each) => {
+    layers.map((each) => {
       if (
         each.hasOwnProperty('layout') &&
         each.layout.hasOwnProperty('text-field')
@@ -28,11 +34,14 @@ export function changeLanguageOfMap() {
 }
 
 export function setMap(lat, lng) {
-  const TOKEN =
-    'pk.eyJ1Ijoic2hhdGlsb2xlb25pZCIsImEiOiJja2szdHIyaTcweDE5Mm9xb3YyZnJoYnNkIn0.ex05JiXyZjfejBymZpv-5A';
+  const token = process.env.MAPBOX_ACCESS_TOKEN;
+
+  if (!token) {
+    return;
+  }
 
   return new Promise((resolve) => {
-    mapboxgl.accessToken = TOKEN;
+    mapboxgl.accessToken = token;
 
     map = new mapboxgl.Map({
       container: 'map',
@@ -42,7 +51,6 @@ export function setMap(lat, lng) {
     });
 
     marker = new mapboxgl.Marker().setLngLat([lng, lat]).addTo(map);
-
     setTimeout(() => {
       resolve();
     }, 0);
@@ -50,6 +58,10 @@ export function setMap(lat, lng) {
 }
 
 export function updateMap(lat, lng) {
+  if (!map) {
+    return setMap(lat, lng);
+  }
+
   map.flyTo({
     center: [lng, lat],
     essential: true,

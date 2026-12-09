@@ -218,8 +218,14 @@ DROPDOWN_MENU.addEventListener('click', (event) => {
   setLanguageInLocalStorage();
   translate();
   changeLanguageOfMap();
-  getWeatherDescription(allData.coordinates.lat, allData.coordinates.lng);
-  getPlace(allData.coordinates.lat, allData.coordinates.lng);
+
+  if (allData.coordinates) {
+    const { lat, lng } = allData.coordinates;
+
+    getWeatherDescription(lat, lng);
+    getPlace(lat, lng);
+  }
+
   hideLanguageMenu();
 });
 
