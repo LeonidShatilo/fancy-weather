@@ -44,3 +44,5 @@ To run the project locally with Netlify Functions, follow these steps:
     ```sh
     yarn netlify
     ```
+
+    Open [http://localhost:8888](http://localhost:8888). The command skips the Deno-based Edge Functions runtime because this project uses Netlify Functions on Node.js.
