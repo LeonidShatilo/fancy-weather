@@ -39,7 +39,7 @@
     "@netlify/build/minimatch": "11.0.11",
     "@netlify/edge-bundler/tar": "8.1.5",
     "@netlify/zip-it-and-ship-it/minimatch": "11.0.11",
-    "@vercel/nft/@mapbox/node-pre-gyp": "patch:@mapbox/node-pre-gyp@npm%3A2.0.3#./.yarn/patches/node-pre-gyp-tar-8.patch",
+    "@vercel/nft/@mapbox/node-pre-gyp": "2.0.3",
     "@vercel/nft/glob": "14.0.8",
     "readdir-glob/minimatch": "11.0.11"
   },
