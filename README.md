@@ -29,14 +29,17 @@ To run the project locally with Netlify Functions, follow these steps:
     cp .env.example .env
     ```
 
-    Fill in `.env` with the credentials below.
+    Fill in `.env` with the API keys and tokens below.
 
     | Variable                 | Where to get it                                                                                |
     | ------------------------ | ---------------------------------------------------------------------------------------------- |
     | `IPINFO_API_KEY`         | API token from the [IPinfo dashboard](https://ipinfo.io/dashboard/token).                      |
+    | `MAPBOX_ACCESS_TOKEN`   | Public token (`pk`) from [Mapbox Access Tokens](https://account.mapbox.com/access-tokens/).  |
     | `OPENCAGEDATA_API_KEY`   | Key from the Geocoding tab in your [OpenCage account](https://opencagedata.com/users/sign_up). |
     | `OPENWEATHERMAP_API_KEY` | Key from [OpenWeather API Keys](https://home.openweathermap.org/api_keys).                     |
     | `UNSPLASH_API_KEY`       | Access Key from an app in [Unsplash Applications](https://unsplash.com/oauth/applications).    |
+
+    Set `MAPBOX_ACCESS_TOKEN` with the Builds scope on Netlify. Webpack includes this public token in the browser bundle at build time. If the value is empty, the forecast and search still work and the map stays blank.
 
 3.  **Start the development server**
     This command will start the Webpack dev server and the local Netlify environment for serverless functions.

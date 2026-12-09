@@ -1,10 +1,7 @@
 export let allData = {
   currentLanguage: 'en',
   currentUnitOfTemperature: 'celsius',
-  coordinates: {
-    lat: 0,
-    lng: 0,
-  },
+  coordinates: null,
   convertedCoordinates: {
     lat: '',
     lng: '',

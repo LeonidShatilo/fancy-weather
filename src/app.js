@@ -26,7 +26,7 @@ import {
 } from './scripts/header.js';
 import {
   getPlace,
-  getUserCity,
+  loadInitialCoordinates,
   insertTextLocation,
 } from './scripts/geolocation.js';
 import { getWeather } from './scripts/weather.js';
@@ -78,18 +78,27 @@ function addText() {
   });
 }
 
+async function loadInitialLocation() {
+  await loadInitialCoordinates();
+
+  if (!allData.coordinates) {
+    return;
+  }
+
+  const { lat, lng } = allData.coordinates;
+  await setMap(lat, lng);
+  insertTextLocation(lat, lng);
+  await getPlace(lat, lng);
+  updateTime(allData.offset);
+  await getWeather(lat, lng);
+}
+
 function runApp() {
   getAndSetLanguage()
     .then(() => addPreloaderText())
     .then(() => setTime())
     .then(() => addText())
-    .then(() => getUserCity())
-    .then(() => setMap(allData.coordinates.lat, allData.coordinates.lng))
-    .then(() => getWeather(allData.coordinates.lat, allData.coordinates.lng))
-    .then(() => getPlace(allData.coordinates.lat, allData.coordinates.lng))
-    .then(() =>
-      insertTextLocation(allData.coordinates.lat, allData.coordinates.lng)
-    )
+    .then(() => loadInitialLocation())
     .then(() => getAndSetUnitOfTemperature())
     .then(() => convertTemperature())
     .then(() => changeLanguageOfMap())

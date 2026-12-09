@@ -74,6 +74,10 @@ export function showTime(offset) {
 
   if (hour === 0 && min === 0) {
     showDate();
-    getWeather(allData.coordinates.lat, allData.coordinates.lng);
+
+    if (allData.coordinates) {
+      const { lat, lng } = allData.coordinates;
+      getWeather(lat, lng);
+    }
   }
 }

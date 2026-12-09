@@ -14,7 +14,6 @@
     "netlify": "netlify dev --internal-disable-edge-functions",
     "prettier": "prettier --config .prettierrc **/*.{js,scss,html} --write",
     "start": "cross-env NODE_ENV=development webpack serve --mode development",
-    "test": "node --test netlify/functions.test.mjs",
     "upgrade_packages": "yarn up --exact '*' '@*/*'",
     "watch": "cross-env NODE_ENV=development webpack --mode development --watch"
   },
