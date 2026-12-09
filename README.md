@@ -22,14 +22,13 @@ To run the project locally with Netlify Functions, follow these steps:
     ```
 
 2.  **Set up environment variables**
-    Create a `.env` file in the project's root directory and add your API keys:
+    To create `.env` from the template on first setup, run this command from the project root.
 
-    ```env
-    OPENCAGEDATA_API_KEY=your_key
-    UNSPLASH_API_KEY=your_key
-    IPINFO_API_KEY=your_key
-    OPENWEATHERMAP_API_KEY=your_key
+    ```sh
+    cp .env.example .env
     ```
+
+    Open `.env` and fill in your API keys.
 
 3.  **Start the development server**
     This command will start the Webpack dev server and the local Netlify environment for serverless functions.
