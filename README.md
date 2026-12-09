@@ -12,7 +12,7 @@ Additional features have been implemented: map language translation, detection o
 
 ## 🚀 Running Locally
 
-Use Node.js 22.18 or a newer 22.x release, or Node.js 24.11 or later. Corepack selects the Yarn version pinned in `package.json`.
+Use Node.js 24.22.1 as pinned in `.nvmrc`. Corepack selects the Yarn version pinned in `package.json`.
 
 To run the project locally with Netlify Functions, follow these steps:
 
