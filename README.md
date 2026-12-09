@@ -29,7 +29,14 @@ To run the project locally with Netlify Functions, follow these steps:
     cp .env.example .env
     ```
 
-    Open `.env` and fill in your API keys.
+    Fill in `.env` with the credentials below.
+
+    | Variable                 | Where to get it                                                                                |
+    | ------------------------ | ---------------------------------------------------------------------------------------------- |
+    | `IPINFO_API_KEY`         | API token from the [IPinfo dashboard](https://ipinfo.io/dashboard/token).                      |
+    | `OPENCAGEDATA_API_KEY`   | Key from the Geocoding tab in your [OpenCage account](https://opencagedata.com/users/sign_up). |
+    | `OPENWEATHERMAP_API_KEY` | Key from [OpenWeather API Keys](https://home.openweathermap.org/api_keys).                     |
+    | `UNSPLASH_API_KEY`       | Access Key from an app in [Unsplash Applications](https://unsplash.com/oauth/applications).    |
 
 3.  **Start the development server**
     This command will start the Webpack dev server and the local Netlify environment for serverless functions.
